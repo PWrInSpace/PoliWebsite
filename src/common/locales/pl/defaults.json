@@ -231,6 +231,7 @@
   },
   "teamDep": {
     "Zarzad": "Zarząd",
+    "PM": "Menadżerowie projektów",
     "Liderzy": "Liderzy",
     "EleSoft": "Elektronika i Software",
     "Marketing": "PR i Marketing",
@@ -240,14 +241,14 @@
     "Odzysk": "Odzysk",
     "Payload": "Payload",
     "Silniki": "Silniki",
-    "ACS": "ACS",
+    "ACS": "Sterowanie",
     "Buisness": "Biznes"
   },
   "teamRoles": {
     "ZarzadLead": "Prezes PWr in Space",
-    "ZarzadHR": "Wiceprezes ds. Biznesu & HR",
+    "ZarzadOrg": "Wiceprezes ds. Rozwoju Organizacji",
+    "ZarzadTech": "Wiceprezes ds. Technicznych",
     "ZarzadKasa": "Wiceprezes ds. Finansów",
-    "ZarzadProj": "Wiceprezes ds. Projektów",
     "ZarzadLogist": "Wiceprezes ds. Logistyki",
     "Lider": "Lider",
     "marketingLead": "PR i Marketing",
@@ -259,8 +260,13 @@
     "AreoLead": "Aerodynamika",
     "BizLead": "Biznes",
     "EleLead": "Elektronika i Software",
-    "ACS": "ACS",
-    "BuisnessLead": "Biznes"
+    "ACS": "Sterowanie",
+    "BuisnessLead": "Biznes",
+    "PMR8": "R8",
+    "PMR9": "R9",
+    "PMGniazdo": "Gniazdo",
+    "PMRnD": "Badania i Rozwój",
+    "PoliEntertainment": "PoliEntertainment"
   },
   "teamProjectRoles": {
     "MACKI": "M.A.C.K.I",

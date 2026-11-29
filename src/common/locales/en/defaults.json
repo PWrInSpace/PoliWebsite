@@ -228,6 +228,7 @@
   },
   "teamDep": {
     "Zarzad": "Board",
+    "PM": "Project Managers",
     "Liderzy": "Leaders",
     "EleSoft": "Electronics & Software",
     "Marketing": "Marketing & PR",
@@ -237,14 +238,14 @@
     "Odzysk": "Recovery",
     "Payload": "Payload",
     "Silniki": "Propulsion",
-    "ACS": "ACS",
+    "ACS": "Control Systems",
     "Buisness": "Business"
   },
   "teamRoles": {
     "ZarzadLead": "President of PWr in Space",
-    "ZarzadHR": "Vice President of Business & HR",
+    "ZarzadOrg": "Vice President of Organisational Development",
+    "ZarzadTech": "Vice President of Technology",
     "ZarzadKasa": "Vice President of Finance",
-    "ZarzadProj": "Vice President of Projects",
     "ZarzadLogist": "Vice President of Logistics",
     "Lider": "Leader",
     "marketingLead": "Marketing & PR",
@@ -254,10 +255,15 @@
     "GSLead": "Ground Support",
     "PayloadLead": "Payload",
     "AreoLead": "Aerodynamics",
-    "BizLead": "Buisness",
+    "BizLead": "Business",
     "EleLead": "Electronics & Software",
-    "ACS": "ACS",
-    "BuisnessLead": "Business"
+    "ACS": "Control Systems",
+    "BuisnessLead": "Business",
+    "PMR8": "R8",
+    "PMR9": "R9",
+    "PMGniazdo": "Gniazdo",
+    "PMRnD": "R&D",
+    "PoliEntertainment": "PoliEntertainment"
   },
   "teamProject": {
     "MACKI": "M.A.C.K.I",
