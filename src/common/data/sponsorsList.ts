@@ -8,7 +8,7 @@ import w12n from "../../assets/images/sponsors/w12n.png";
 import w10 from "../../assets/images/sponsors/w10.png";
 import manus from "../../assets/images/sponsors/manus.png";
 import symkom from "../../assets/images/sponsors/symkom.png";
-import ansys from "../../assets/images/sponsors/ansys.png";
+import ansys from "../../assets/images/sponsors/ansys.svg";
 import scanway from "../../assets/images/sponsors/scanway.png";
 import mitutoyo from "../../assets/images/sponsors/mitutoyo.png";
 import wilhelm from "../../assets/images/sponsors/wilhelm.png";
@@ -95,7 +95,7 @@ export const Images: Image[] = [
   },
   {
     src: ansys,
-    alt: "Ansys logo",
+    alt: "Ansys part of Synopsys - Select Channel Partner logo",
     webpage: "https://www.ansys.com",
   },
   {
