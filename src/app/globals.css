@@ -1,130 +1,630 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+  PWr in Space landing page.
+  Design tokens live in :root below (spec: docs/03-design-system.md) and are exposed to Tailwind
+  through @theme, so utilities such as bg-void, text-paper, text-h2, px-gutter or max-w-page use
+  the same values as the section styles. The section styles themselves (src/styles/home/*) are the
+  hand-tuned CSS of the design, kept verbatim in the components layer, in the original cascade
+  order. Utilities still win over them when a component needs an override.
+*/
+@import "../styles/home/base.css" layer(components);
+@import "../styles/home/record.css" layer(components);
+@import "../styles/home/partners.css" layer(components);
+@import "../styles/home/work.css" layer(components);
 
-@theme inline {
-  --font-sans: var(--font-geist);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+@custom-variant dark (&:is([data-theme="dark"] *));
+@custom-variant light (&:is([data-theme="light"] *));
+
+/* Input: a mouse or trackpad (hover effects, tighter rows) or a touch screen. */
+@custom-variant pointer-fine {
+  @media (hover: hover) and (pointer: fine) {
+    @slot;
+  }
+}
+@custom-variant touch {
+  @media (hover: none) {
+    @slot;
+  }
+}
+
+/* No JavaScript: the design's fallbacks (the inline script in layout.tsx adds html.js). */
+@custom-variant no-js (&:where(html:not(.js) *));
+
+/* Nav state, set on the header ([data-nav]) by site-nav.tsx:
+   nav-solid    scrolled past 80px (dims the resting links);
+   nav-backed   solid or menu open (the bar shows its dark backdrop);
+   nav-clear    neither (the bar is a scrim over the film);
+   nav-hidden   slid away while scrolling down;   nav-open  the full-screen menu is open;
+   nav-snap     two frames with no fades after a jump;  nav-init  until the first scroll frame. */
+@custom-variant nav-solid (&:where([data-nav].is-solid *));
+@custom-variant nav-backed (&:where([data-nav].is-solid *, [data-nav].is-open *));
+@custom-variant nav-clear (&:where([data-nav]:not(.is-solid):not(.is-open) *));
+@custom-variant nav-hidden (&:where([data-nav].is-hidden *));
+@custom-variant nav-open (&:where([data-nav].is-open *));
+@custom-variant nav-snap (&:where([data-nav].nav-snap *));
+@custom-variant nav-init (&:where(html.js [data-nav].nav-init *));
+
+/* Full-screen menu layouts (below 900px), from loosest to tightest:
+   menu-short   short phones (320x568): smaller links, tighter spacing;
+   menu-wide    from 600px and phones held sideways: two columns;
+   menu-landscape  short and wide: both columns start at the top;
+   menu-landscape-small  small phones sideways: the right column gets the larger share. */
+@custom-variant menu-short {
+  @media (max-height: 640px) and (max-width: 599.98px) {
+    @slot;
+  }
+}
+@custom-variant menu-wide {
+  @media (min-width: 600px),
+    (orientation: landscape) and (min-width: 520px) and (max-height: 560px) {
+    @slot;
+  }
+}
+@custom-variant menu-landscape {
+  @media (min-width: 600px) and (max-height: 560px),
+    (orientation: landscape) and (min-width: 520px) and (max-height: 560px) {
+    @slot;
+  }
+}
+@custom-variant menu-landscape-small {
+  @media (orientation: landscape) and (min-width: 520px) and (max-width: 599.98px) and (max-height: 560px) {
+    @slot;
+  }
+}
+
+/* Hero viewport shapes (the film is cropped and the copy set per shape), from loosest to tightest:
+   hero-tall    tall phones (19.5:9 and the like);    hero-wide  wider than the footage (2:1+);
+   hero-side    phones held sideways (short landscape windows);
+   hero-two-col copy and caption side by side;        hero-side-narrow  sideways and under 768px;
+   hero-short   short windows: less air under the nav. */
+@custom-variant hero-tall {
+  @media (max-width: 599.98px) and (max-aspect-ratio: 1 / 2) {
+    @slot;
+  }
+}
+@custom-variant hero-wide {
+  @media (min-aspect-ratio: 2 / 1) {
+    @slot;
+  }
+}
+@custom-variant hero-side {
+  @media (min-width: 560px) and (max-height: 479.98px) {
+    @slot;
+  }
+}
+@custom-variant hero-two-col {
+  @media (min-width: 768px), (min-width: 560px) and (max-height: 479.98px) {
+    @slot;
+  }
+}
+@custom-variant hero-side-narrow {
+  @media (min-width: 560px) and (max-width: 767.98px) and (max-height: 479.98px) {
+    @slot;
+  }
+}
+@custom-variant hero-short {
+  @media (max-height: 599.98px) {
+    @slot;
+  }
+}
+
+/* Project spec strips: narrow cells (phones, and four across below 1280px), where "[length to come]"
+   has to fit on one line. */
+@custom-variant proj-narrow-cell {
+  @media (max-width: 599.98px), (min-width: 900px) and (max-width: 1279.98px) {
+    @slot;
+  }
+}
+
+/* Footer fit (the footer lands whole on the last screen). Registered from loosest to tightest, so
+   each one overrides the one before it:
+   footer-row     short screens: columns and legal share one row;
+   footer-laptop  laptops in a browser and 21:9: lists in two columns of three;
+   footer-laptop-narrow  the same below 1520px: the legal block is one narrow column. */
+@custom-variant footer-row {
+  @media (min-width: 1000px) and (max-height: calc(386px + 35.5vw)),
+    (pointer: coarse) and (min-width: 1000px) and (max-height: calc(466px + 35.5vw)) {
+    @slot;
+  }
+}
+@custom-variant footer-laptop {
+  @media (min-width: 1280px) and (max-height: calc(275px + 34.7vw)),
+    (pointer: coarse) and (min-width: 1280px) and (max-height: calc(350px + 34.7vw)) {
+    @slot;
+  }
+}
+@custom-variant footer-laptop-narrow {
+  @media (min-width: 1280px) and (max-width: 1519px) and (max-height: calc(275px + 34.7vw)),
+    (pointer: coarse) and (min-width: 1280px) and (max-width: 1519px) and (max-height: calc(350px + 34.7vw)) {
+    @slot;
+  }
 }
 
 @theme {
-  /* Fluid layout: gutters and section spacing scale between the 390px and 1440px designs */
-  --spacing-gutter: clamp(1.5rem, 5vw, 4.5rem);
-  --spacing-section: clamp(5.5rem, 10vw, 9rem);
+  /* Footer hardware float: bob and tilt run on separate periods, so the tilt drifts against the
+     bob. Each object sets --bob, --bob-t, --bob-d, --tilt, --tilt-t and --tilt-d. */
+  --animate-footer-float:
+    footer-bob var(--bob-t) var(--footer-sine) var(--bob-d) infinite alternate,
+    footer-tilt var(--tilt-t) var(--footer-sine) var(--tilt-d) infinite
+      alternate;
 
-  /* Fluid type: min at 390px viewport, max at 1440px */
-  --text-display: clamp(2.75rem, 1.7286rem + 4.19vw, 5.5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.04em;
-  --text-display--font-weight: 500;
-  --text-title: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
-  --text-title--line-height: 1.12;
-  --text-title--letter-spacing: -0.02em;
-  --text-title--font-weight: 500;
-  --text-title-sm: clamp(2.25rem, 1.6929rem + 2.286vw, 3.75rem);
-  --text-title-sm--line-height: 1.12;
-  --text-title-sm--letter-spacing: -0.02em;
-  --text-title-sm--font-weight: 500;
-  --text-title-lg: clamp(2.625rem, 1.7429rem + 3.619vw, 5rem);
-  --text-title-lg--line-height: 1.1;
-  --text-title-lg--letter-spacing: -0.02em;
-  --text-title-lg--font-weight: 500;
-  --text-statement: clamp(1.5625rem, 1.3536rem + 0.857vw, 2.125rem);
-  --text-statement--line-height: 1.3;
-  --text-statement--letter-spacing: -0.01em;
-  --text-statement--font-weight: 500;
-  --text-lead: clamp(1.0625rem, 0.9929rem + 0.286vw, 1.25rem);
-  --text-lead--line-height: 1.35;
-  --text-lead-lg: clamp(1.125rem, 1.0321rem + 0.381vw, 1.375rem);
-  --text-lead-lg--line-height: 1.35;
-  --text-stat: clamp(2.25rem, 2.0643rem + 0.762vw, 2.75rem);
-  --text-stat--line-height: 1.1;
-  --text-project: clamp(1.875rem, 1.6893rem + 0.762vw, 2.375rem);
-  --text-project--line-height: 1.2;
-  --text-project--letter-spacing: -0.01em;
-  --text-project--font-weight: 500;
+  /* Hero load sequence (CSS only, fill-mode both, so nothing is stranded hidden without JS): media
+     0-1200ms, headline lines from 250ms (--hero-l staggers them), the rest by 1500ms (--hero-delay). */
+  --animate-hero-media: hero-fade var(--t-media) ease-out both;
+  --animate-hero-fade: hero-fade 600ms var(--ease-out) var(--hero-delay, 0ms)
+    both;
+  --animate-hero-rise: hero-rise 800ms var(--ease-out)
+    calc(250ms + var(--hero-l, 0) * 90ms) both;
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(118%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes footer-bob {
+    from {
+      translate: 0 calc(-1 * var(--bob));
+    }
+    to {
+      translate: 0 var(--bob);
+    }
+  }
+  @keyframes footer-tilt {
+    from {
+      rotate: calc(-1 * var(--tilt));
+    }
+    to {
+      rotate: var(--tilt);
+    }
+  }
 }
 
-:root {
-  --radius: 0px;
-  --background: #000000;
-  --foreground: #ffffff;
-  --card: #0f0f0f;
-  --card-foreground: #ffffff;
-  --popover: #0f0f0f;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #000000;
-  --secondary: #0f0f0f;
-  --secondary-foreground: #ffffff;
-  --muted: #0f0f0f;
-  --muted-foreground: #adadad;
-  --accent: #1a1a1a;
-  --accent-foreground: #ffffff;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #303030;
-  --input: #303030;
-  --ring: #adadad;
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.623 0.214 259.815);
-  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
-  --sidebar-accent: oklch(0.967 0.001 286.375);
-  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-  --sidebar-border: oklch(0.92 0.004 286.32);
-  --sidebar-ring: oklch(0.623 0.214 259.815);
+/* Page column: the design's max width plus the fluid gutter on both sides. */
+@utility page-wrap {
+  width: 100%;
+  max-width: calc(var(--maxw) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Hero shades: soft areas of --void behind the copy, each as strong as the film needs at that moment
+   (their opacity comes from --hero-o-*, set per frame by hero.tsx from a table measured on the film).
+   The copy shades hang off the headline box and are 100vh/100vw larger on every side, so the
+   gradient stops are offsets from the headline's edges. Their alpha is a product of masks:
+     rise   to top: full below the copy, eased out above it (head) or across the last line (low)
+     right  to left: full to the headline's right edge, eased out over --hero-edge
+     left   to right: full from one gutter left of the copy (only shows where the wrap is centred) */
+@utility hero-shade {
+  --hero-mask-right: linear-gradient(
+    to left,
+    rgb(0 0 0 / 0) calc(100vw - var(--hero-edge)),
+    rgb(0 0 0 / 0.1) calc(100vw - var(--hero-edge) * 0.81),
+    rgb(0 0 0 / 0.26) calc(100vw - var(--hero-edge) * 0.66),
+    rgb(0 0 0 / 0.5) calc(100vw - var(--hero-edge) * 0.5),
+    rgb(0 0 0 / 0.74) calc(100vw - var(--hero-edge) * 0.34),
+    rgb(0 0 0 / 0.9) calc(100vw - var(--hero-edge) * 0.19),
+    #000 100vw
+  );
+  --hero-mask-left: linear-gradient(
+    to right,
+    rgb(0 0 0 / 0) calc(100vw - var(--gutter) - var(--hero-edge)),
+    rgb(0 0 0 / 0.1) calc(100vw - var(--gutter) - var(--hero-edge) * 0.81),
+    rgb(0 0 0 / 0.26) calc(100vw - var(--gutter) - var(--hero-edge) * 0.66),
+    rgb(0 0 0 / 0.5) calc(100vw - var(--gutter) - var(--hero-edge) * 0.5),
+    rgb(0 0 0 / 0.74) calc(100vw - var(--gutter) - var(--hero-edge) * 0.34),
+    rgb(0 0 0 / 0.9) calc(100vw - var(--gutter) - var(--hero-edge) * 0.19),
+    #000 calc(100vw - var(--gutter))
+  );
+  -webkit-mask-image:
+    var(--hero-mask-rise), var(--hero-mask-right), var(--hero-mask-left);
+  mask-image:
+    var(--hero-mask-rise), var(--hero-mask-right), var(--hero-mask-left);
+  -webkit-mask-composite: source-in, source-in, source-over;
+  mask-composite: intersect, intersect, add;
+}
+/* head: full up to the top of the copy (the headline, or the recruitment line above it), then eased
+   out over --hero-rise */
+@utility hero-shade-head {
+  --hero-top: calc(100vh + var(--hero-th) + var(--hero-above));
+  --hero-rise: calc(var(--hero-fs) * 1.6 + 40px);
+  --hero-mask-rise: linear-gradient(
+    to top,
+    #000 var(--hero-top),
+    rgb(0 0 0 / 0.9) calc(var(--hero-top) + var(--hero-rise) * 0.19),
+    rgb(0 0 0 / 0.74) calc(var(--hero-top) + var(--hero-rise) * 0.34),
+    rgb(0 0 0 / 0.5) calc(var(--hero-top) + var(--hero-rise) * 0.5),
+    rgb(0 0 0 / 0.26) calc(var(--hero-top) + var(--hero-rise) * 0.66),
+    rgb(0 0 0 / 0.1) calc(var(--hero-top) + var(--hero-rise) * 0.81),
+    rgb(0 0 0 / 0) calc(var(--hero-top) + var(--hero-rise))
+  );
+}
+/* low: full from the middle of the last headline line down, eased out across that line */
+@utility hero-shade-low {
+  --hero-low: calc(100vh + var(--hero-fs) * 0.4);
+  --hero-rise: calc(var(--hero-fs) * 1.5 + 16px);
+  --hero-mask-rise: linear-gradient(
+    to top,
+    #000 var(--hero-low),
+    rgb(0 0 0 / 0.9) calc(var(--hero-low) + var(--hero-rise) * 0.19),
+    rgb(0 0 0 / 0.74) calc(var(--hero-low) + var(--hero-rise) * 0.34),
+    rgb(0 0 0 / 0.5) calc(var(--hero-low) + var(--hero-rise) * 0.5),
+    rgb(0 0 0 / 0.26) calc(var(--hero-low) + var(--hero-rise) * 0.66),
+    rgb(0 0 0 / 0.1) calc(var(--hero-low) + var(--hero-rise) * 0.81),
+    rgb(0 0 0 / 0) calc(var(--hero-low) + var(--hero-rise))
+  );
+}
+/* corner: an ellipse under the video control, wide and low, so it reaches the start of the caption
+   but not the sky above it */
+@utility hero-shade-corner {
+  background-image: radial-gradient(
+    closest-side,
+    rgb(7 8 10 / 1) 0,
+    rgb(7 8 10 / 0.97) 20%,
+    rgb(7 8 10 / 0.88) 34%,
+    rgb(7 8 10 / 0.72) 46%,
+    rgb(7 8 10 / 0.5) 58%,
+    rgb(7 8 10 / 0.28) 70%,
+    rgb(7 8 10 / 0.11) 82%,
+    rgb(7 8 10 / 0) 100%
+  );
+}
+
+/* Project card stage: a cool pool of light behind the object, sized by --proj-pool-w/-h, its
+   centre and middle strengths by --proj-pool-k/-m. It reaches transparent inside the stage. */
+@utility proj-pool {
+  background-image: radial-gradient(
+    var(--proj-pool-w) var(--proj-pool-h) at 50% 50%,
+    color-mix(in srgb, var(--haze) var(--proj-pool-k), var(--hull)) 0%,
+    color-mix(in srgb, var(--haze) var(--proj-pool-m), var(--hull)) 48%,
+    transparent 100%
+  );
+}
+/* The extra light that brightens on hover (R6, which is never scaled). */
+@utility proj-glow {
+  background-image: radial-gradient(
+    var(--proj-pool-w) var(--proj-pool-h) at 50% 50%,
+    color-mix(in srgb, var(--haze) 12%, transparent) 0%,
+    transparent 70%
+  );
+}
+/* Rocket ruler: ticks every 500mm, taller every metre, at the shared scale (--proj-mm px per mm). */
+@utility proj-ruler {
+  background:
+    repeating-linear-gradient(
+        to right,
+        rgba(245, 245, 242, 0.34) 0 1px,
+        transparent 1px calc(1000 * var(--proj-mm, 0.12px))
+      )
+      left top / 100% 9px no-repeat,
+    repeating-linear-gradient(
+        to right,
+        rgba(245, 245, 242, 0.2) 0 1px,
+        transparent 1px calc(500 * var(--proj-mm, 0.12px))
+      )
+      left top / 100% 5px no-repeat;
+}
+/* Photo card scrims, sized to the text they sit under (the title row and the foot, measured by the
+   carousel script), so the middle band of the photo stays clean at any card height. */
+@utility proj-photo-scrim {
+  --top: calc(var(--proj-pad) + var(--proj-head-h, 120px));
+  --bot: calc(var(--proj-pad) + var(--proj-foot-h, 150px));
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(7, 8, 10, 0.6) 0,
+      rgba(7, 8, 10, 0.5) var(--top),
+      rgba(7, 8, 10, 0) calc(var(--top) + 90px)
+    ),
+    linear-gradient(
+      to top,
+      rgba(7, 8, 10, 0.82) 0,
+      rgba(7, 8, 10, 0.74) var(--bot),
+      rgba(7, 8, 10, 0) calc(var(--bot) + 110px)
+    );
+}
+/* Project tab row edge fades, while it overflows: the left fade only ever covers the gap. */
+@utility proj-fade-end {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 48px),
+    transparent
+  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+@utility proj-fade-start {
+  -webkit-mask-image: linear-gradient(to right, transparent 4px, #000 28px);
+  mask-image: linear-gradient(to right, transparent 4px, #000 28px);
+}
+@utility proj-fade-both {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 4px,
+    #000 28px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 4px,
+    #000 28px,
+    #000 calc(100% - 48px),
+    transparent
+  );
+}
+
+/* Rocket lineup scale: --lineup-u is the height of 100 mm, always a whole pixel, so every ruler tick
+   lands on a pixel. The ruler, gridlines, rockets and the desktop panel's rules all derive from it.
+   It is capped by the screen height, so the tallest nose and the labels under the baseline are on
+   screen together (the stage, 50u, stays under about 58% of the screen height). Stepped values
+   first, for browsers without CSS round(). */
+@utility lineup-scale {
+  --lineup-u: 6px;
+  @media (max-height: 520px) {
+    --lineup-u: 4px;
+  }
+  @media (min-width: 768px) {
+    --lineup-u: 8px;
+  }
+  @media (min-width: 768px) and (max-height: 700px) {
+    --lineup-u: 6px;
+  }
+  @media (min-width: 768px) and (max-height: 520px) {
+    --lineup-u: 4px;
+  }
+  @media (min-width: 1440px) and (min-height: 880px) {
+    --lineup-u: 10px;
+  }
+  @media (min-width: 1800px) and (min-height: 1040px) {
+    --lineup-u: 12px;
+  }
+  @supports (width: round(down, 10.5px, 1px)) {
+    --lineup-u: clamp(4px, round(down, 1.15svh, 1px), 6px);
+    @media (min-width: 768px) {
+      --lineup-u: clamp(4px, round(down, min(1.05vw, 1.15svh), 1px), 9px);
+    }
+    @media (min-width: 1280px) {
+      --lineup-u: clamp(4px, round(down, min(0.8vw, 1.15svh), 1px), 12px);
+    }
+  }
+}
+
+/* Nav scrim over the film (transparent bar): 60% void down to two thirds of the bar, past the bottom
+   of every label (white 15px text needs 57%+ over the film's near-white highlights for 4.5:1), then
+   a smoothstep tail to nothing. 2.5 bar heights tall, capped at 30% of the viewport; the stops are
+   fractions of the tail, so the curve keeps its shape under the cap. */
+@utility nav-scrim {
+  --nav-scrim-h: min(var(--nav-h) * 2.5, 30vh);
+  --nav-scrim-a: calc(var(--nav-safe-t) + var(--nav-h) * 0.66);
+  --nav-scrim-t: calc(var(--nav-scrim-h) - var(--nav-h) * 0.66);
+  height: calc(var(--nav-safe-t) + var(--nav-scrim-h));
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--void) 60%, transparent) var(--nav-scrim-a),
+    color-mix(in srgb, var(--void) 57.4%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.125),
+    color-mix(in srgb, var(--void) 50.6%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.25),
+    color-mix(in srgb, var(--void) 41%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.375),
+    color-mix(in srgb, var(--void) 30%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.5),
+    color-mix(in srgb, var(--void) 19%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.625),
+    color-mix(in srgb, var(--void) 9.4%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.75),
+    color-mix(in srgb, var(--void) 2.6%, transparent)
+      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.875),
+    transparent
+  );
+}
+
+/* Before the nav script's first frame (nav-init), a page restored mid-way down picks the bar's state
+   from the scroll position itself, with the same 80px threshold, so no frame shows the hero's scrim
+   over a section. */
+@utility nav-init-solid {
+  @supports (animation-timeline: scroll()) {
+    animation: nav-init-solid steps(1, end) both;
+    animation-timeline: scroll(root);
+    animation-range: 0 81px;
+  }
+}
+@utility nav-init-clear {
+  @supports (animation-timeline: scroll()) {
+    animation: nav-init-clear steps(1, end) both;
+    animation-timeline: scroll(root);
+    animation-range: 0 81px;
+  }
+}
+@keyframes nav-init-solid {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nav-init-clear {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Footer scene: paper fading into the haze at the page bottom. */
+@utility bg-footer-haze {
+  background-image: linear-gradient(
+    180deg,
+    var(--paper) 0%,
+    color-mix(in oklab, var(--haze) 8%, var(--paper)) 14%,
+    color-mix(in oklab, var(--haze) 22%, var(--paper)) 32%,
+    color-mix(in oklab, var(--haze) 42%, var(--paper)) 52%,
+    color-mix(in oklab, var(--haze) 66%, var(--paper)) 72%,
+    color-mix(in oklab, var(--haze) 86%, var(--paper)) 88%,
+    var(--haze) 100%
+  );
+}
+
+@theme inline {
+  /* Palette */
+  --color-void: var(--void);
+  --color-hull: var(--hull);
+  --color-hull-2: var(--hull-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-snow: var(--white);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-haze: var(--haze);
+  --color-mute-on-dark: var(--mute-on-dark);
+  --color-mute-on-light: var(--mute-on-light);
+  --color-line-dark: var(--line-dark);
+  --color-line-light: var(--line-light);
+
+  /* Section theme (follows the nearest data-theme) */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-focus: var(--focus);
+
+  /* shadcn/ui semantic colours, mapped onto the palette */
+  --color-background: var(--void);
+  --color-foreground: var(--white);
+  --color-primary: var(--white);
+  --color-primary-foreground: var(--ink);
+  --color-secondary: var(--hull);
+  --color-secondary-foreground: var(--white);
+  --color-muted: var(--hull);
+  --color-muted-foreground: var(--mute-on-dark);
+  --color-accent-foreground: var(--accent-ink);
+  --color-destructive: #e5484d;
+  --color-border: var(--line-dark);
+  --color-input: var(--line-dark);
+  --color-ring: var(--accent);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* Type */
+  --font-sans: var(--font);
+  --text-display: var(--fs-display);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 600;
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.035em;
+  --text-h2--font-weight: 600;
+  --text-h3: var(--fs-h3);
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+  --text-h3--font-weight: 600;
+  --text-figure: var(--fs-figure);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.04em;
+  --text-figure--font-weight: 600;
+  --text-body-l: var(--fs-body-l);
+  --text-body-l--line-height: 1.5;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.55;
+  --text-small: var(--fs-small);
+  --text-small--line-height: 1.4;
+  --text-small--font-weight: 500;
+  --text-small--letter-spacing: 0.01em;
+
+  /* Layout */
+  --container-page: var(--maxw);
+  --spacing-gutter: var(--gutter);
+  --spacing-gap: var(--gap);
+  --spacing-section: var(--section-y);
+  --spacing-nav: var(--nav-h);
+  /* Motion: --ease-out and --ease-in-out share Tailwind's names, so the :root values below
+     already drive the ease-out / ease-in-out utilities. */
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  /*
+    PWr in Space: design tokens. Spec: docs/03-design-system.md (the doc wins if they differ).
+    Palette A (signal blue) is the default. Add data-palette="ignition" on <html> for palette B.
+    Font: Geist, one family, weight axis only (no width axis); loaded by next/font in layout.tsx.
+  */
+  :root {
+    /* Neutrals */
+    --void: #07080a;
+    --hull: #111317;
+    --hull-2: #1a1d22;
+    --line-dark: rgba(255, 255, 255, 0.12);
+    --paper: #eceae4;
+    --paper-2: #e2dfd7;
+    --line-light: rgba(11, 12, 14, 0.14);
+    --ink: #0b0c0e;
+    --white: #f5f5f2;
+    --mute-on-dark: #8b9099;
+    --mute-on-light: #5f636a;
+
+    /* Accent: palette A, signal blue (original brand blue) */
+    --accent: #018edf;
+    --accent-ink: #0b0c0e;
+    --haze: #cfe2ee;
+
+    /* Type */
+    --font:
+      var(--font-geist), "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
+    --fs-display: clamp(44px, 7vw, 112px);
+    --fs-h2: clamp(34px, 4.6vw, 72px);
+    --fs-h3: clamp(22px, 2.2vw, 32px);
+    --fs-figure: clamp(40px, 5vw, 88px);
+    --fs-body-l: 20px;
+    --fs-body: 16px;
+    --fs-small: 13px;
+
+    /* Layout */
+    --maxw: 1440px;
+    --gutter: clamp(16px, 4vw, 64px);
+    --gap: 24px;
+    --section-y: clamp(96px, 12vw, 192px);
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --t-hover: 150ms;
+    --t-ui: 300ms;
+    --t-reveal: 700ms;
+    --t-media: 1200ms;
   }
 
-  * {
-    @apply border-border outline-ring/50;
+  :root[data-palette="ignition"] {
+    --accent: #ff5b1f;
+    --accent-ink: #0b0c0e;
+    --haze: #d6e4ec;
   }
 
-  body {
-    @apply bg-background text-foreground font-sans;
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --t-hover: 0ms;
+      --t-ui: 0ms;
+      --t-reveal: 0ms;
+      --t-media: 0ms;
+    }
   }
 }

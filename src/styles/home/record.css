@@ -1,0 +1,471 @@
+/* css/record.css */
+/*
+  Flight record (achievements). The only pinned section of the page.
+
+  Three modes, one markup:
+  1. Static (default, no JS, reduced motion): headline, then a grid of the seven cards.
+  2. Drift (JS, below 1200px wide or under 640px tall): the same static layout plus a very
+     light parallax on the card photos (.record--drift).
+  3. Pinned (JS, at least 1200 x 640, motion allowed): a sticky full-height stage, cards fly
+     up past the centred headline in three layers (.record--pinned). js/record.js sets the
+     track height from the cards' travel. Below 1200px the side lanes get too narrow for
+     three distinct card sizes, so those screens get the drift grid.
+
+  Pinned composition (v2):
+  - The headline is the top layer of the scene and is never covered.
+  - Four cards pass behind the headline, each over different words: card 1 (mid) half off its
+    left end, card 5 (mid) left of centre, card 3 (far) right of centre, card 7 (near, the
+    largest) half off its right end. The other three run in the side lanes: 2 (near) on the
+    right gutter, 4 (near) on the left gutter, 6 (far) a little inside the left gutter.
+  - Nothing fades or disappears: captions stay on their photos the whole way. Every photo is
+    in full colour; the headline sits on them with plain "difference" blending (white over
+    the sky, the photo's inverse where it crosses one).
+
+  Stacking inside the stage: -1 background photo, then the scene group (.record-wrap, its
+  own isolation group): 1 far, 2 mid, 3 near cards, 5 headline (difference). Inside a
+  card's photo: the image, then the caption scrim.
+*/
+
+.record {
+  position: relative;
+  background: var(--void);
+  color: var(--white);
+}
+
+.record-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--section-y);
+}
+
+/* Non-breaking runs: a year with its event, a rocket designation with its detail. */
+.record-nb {
+  white-space: nowrap;
+}
+
+/* ---------- Background photo ---------- */
+.record-bg {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(92vh, 820px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.record-bg__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
+}
+.record-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 8, 10, 0.35) 0%,
+    rgba(7, 8, 10, 0.5) 45%,
+    var(--void) 100%
+  );
+}
+
+/* ---------- Headline ---------- */
+.record-title {
+  margin-bottom: clamp(40px, 6vw, 88px);
+  color: var(--white);
+  text-wrap: balance;
+}
+
+/* ---------- Cards (static grid) ---------- */
+.record-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 48px var(--gap);
+}
+
+.record-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--hull-2);
+  border: 1px solid var(--line-dark);
+}
+/* Corner markers: four 6 x 6 squares centred on the card's outer corners. */
+.record-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: -4px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--white), var(--white)) 0 0 / 6px 6px no-repeat,
+    linear-gradient(var(--white), var(--white)) 100% 0 / 6px 6px no-repeat,
+    linear-gradient(var(--white), var(--white)) 0 100% / 6px 6px no-repeat,
+    linear-gradient(var(--white), var(--white)) 100% 100% / 6px 6px no-repeat;
+}
+
+.record-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--hull);
+}
+.record-card__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.record-card__cap {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  gap: 6px;
+  padding: 16px 16px 18px;
+}
+.record-card__event,
+.record-card__detail {
+  color: var(--mute);
+}
+.record-card__place {
+  color: var(--white);
+  text-wrap: balance;
+}
+.record-card__detail {
+  text-wrap: balance;
+}
+/* Cards of one row end level: spare height goes between the place and the detail line. */
+.record:not(.record--pinned) .record-card__detail {
+  margin-top: auto;
+}
+
+/* ---------- Foot: the stand-in note, after the scene ---------- */
+.record-foot {
+  padding-top: 56px;
+  padding-bottom: var(--section-y);
+}
+.record-note {
+  color: var(--mute);
+  text-wrap: balance;
+}
+
+/* ---------- Static grid at wider sizes ---------- */
+@media (min-width: 600px) {
+  .record:not(.record--pinned) .record-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    row-gap: 72px;
+    padding-bottom: 96px;
+  }
+  /* Offset rhythm: the right column sits 96px lower. */
+  .record:not(.record--pinned) .record-card:nth-child(even) {
+    top: 96px;
+  }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  /* An odd last card takes the whole row, wide, clear of the lowered card above it. */
+  .record:not(.record--pinned) .record-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    margin-top: 96px;
+  }
+  .record:not(.record--pinned)
+    .record-card:last-child:nth-child(odd)
+    .record-card__media {
+    aspect-ratio: 16 / 9;
+  }
+  .record:not(.record--pinned)
+    .record-list:has(> .record-card:last-child:nth-child(odd)) {
+    padding-bottom: 0;
+  }
+}
+@media (min-width: 900px) {
+  /* Four cards, then three: 12 columns, spans of 3 and 4. */
+  .record:not(.record--pinned) .record-list {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    row-gap: 56px;
+    padding-bottom: 0;
+  }
+  .record:not(.record--pinned) .record-card {
+    grid-column: span 3;
+  }
+  .record:not(.record--pinned) .record-card:nth-child(even) {
+    top: 0;
+  }
+  .record:not(.record--pinned) .record-card:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+}
+
+/* ---------- Drift: light photo parallax, the photo is 16% taller than its frame ---------- */
+.record--drift .record-card__img {
+  top: -8%;
+  height: 116%;
+}
+.record--drift.is-live .record-card__img {
+  will-change: transform;
+}
+
+/* ---------- Pinned scene ---------- */
+.record--pinned {
+  /* The headline keeps its size (the h2 step) in the scene: at most about 43% of the width,
+     so the side lanes stay clear. */
+  --record-fs: var(--fs-h2);
+  /* Near cards sit on the page gutter, like every other section's content. */
+  --record-edge: var(--gutter);
+  /* js/record.js replaces this estimate with the measured lane (stage width minus headline, halved). */
+  --record-lane: calc((100% - 9 * var(--record-fs)) / 2);
+  /* Depth ladder: near fills its lane (24px clear of the letters); mid and far step down by
+     at least 1.2x each, so nearer always reads bigger. */
+  --record-near: max(
+    200px,
+    min(var(--record-lane) - var(--record-edge) - 24px, 38vh)
+  );
+}
+.record--pinned .record-track {
+  height: 400vh;
+} /* js/record.js replaces this with the exact travel */
+
+/* The scene ends a little under the stand-in note: js/record.js pulls the track's end up (a
+   negative margin) and the section clips the rest of the stage, so the next section rises
+   over the empty lower part while the last card leaves, instead of a band of sky scrolling
+   past. The section's last 96px fade to the page colour, so that edge is soft. */
+.record--pinned {
+  display: flow-root; /* keeps the track's negative margin inside the section */
+  clip-path: inset(0);
+}
+.record--pinned::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, rgba(7, 8, 10, 0), var(--void));
+  pointer-events: none;
+}
+
+.record--pinned .record-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+}
+
+.record--pinned .record-bg {
+  bottom: 0;
+  height: auto;
+}
+/* The photo fades into the page colour at the bottom, so when the scene un-pins it ends
+   without an edge. */
+.record--pinned .record-bg::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 8, 10, 0.6) 0%,
+    rgba(7, 8, 10, 0.3) 28%,
+    rgba(7, 8, 10, 0.3) 72%,
+    rgba(7, 8, 10, 0.6) 86%,
+    var(--void) 100%
+  );
+}
+
+/* The scene is its own isolation group above the photo: inside it the headline's backdrop is
+   only the cards (transparent elsewhere), so "difference" inverts over the cards and stays
+   plain white over the sky instead of punching dark specks where the stars are. */
+.record--pinned .record-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  max-width: none;
+  padding: 0;
+}
+
+/* Shrink-wrapped and centred: the box is the line of text, nothing wider. */
+.record--pinned .record-title {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: 50%;
+  width: max-content;
+  margin: -0.48em auto 0;
+  white-space: nowrap;
+  font-size: var(--record-fs);
+  /* Word spaces wide enough for a card edge to pass 8px clear of the letters either side. */
+  word-spacing: 0.12em;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+.record--pinned .record-list {
+  display: block;
+  padding: 0;
+}
+
+.record--pinned .record-card {
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  transform: translate3d(0, 101vh, 0);
+}
+.record--pinned.is-live .record-card,
+.record--pinned.is-live .record-bg__img {
+  will-change: transform;
+}
+
+/* Layer = size = speed = depth. js/record.js may move a far or mid card up to 16px sideways
+   and change its width by a few px so its edges fall between letters; the ladder holds. */
+.record--pinned .record-card--far {
+  width: calc(var(--record-near) / 1.55);
+}
+.record--pinned .record-card--mid {
+  z-index: 2;
+  width: calc(var(--record-near) / 1.24);
+}
+.record--pinned .record-card--near {
+  z-index: 3;
+  width: var(--record-near);
+}
+.record--pinned .record-card__media {
+  aspect-ratio: 1 / 1;
+}
+.record--pinned .record-card--far .record-card__media {
+  aspect-ratio: 4 / 5;
+}
+/* js/record.js makes a photo taller (inline aspect-ratio) where its caption would take more
+   than 44% of a near card or half of a far or mid card. */
+
+/* In the scene a card is only its photo: the caption sits on it, bottom left, on its own
+   scrim, and every line is white (at least 7:1 over the scrim, whatever the photo).
+   The scrim is drawn inside the photo (height = the caption's, set by js/record.js).
+   v2: neither the scrim nor the caption ever fades, also while it passes the headline. */
+.record--pinned .record-card__cap {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  gap: 2px;
+  padding: 28px 14px 12px;
+}
+.record--pinned .record-card__media::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--record-cap-h, 50%);
+  background: linear-gradient(
+    to top,
+    rgba(7, 8, 10, 0.84) 0,
+    rgba(7, 8, 10, 0.78) calc(100% - 28px),
+    rgba(7, 8, 10, 0) 100%
+  );
+  pointer-events: none;
+}
+.record--pinned .record-card--far .record-card__cap,
+.record--pinned .record-card--mid .record-card__cap {
+  padding: 28px 12px 11px;
+}
+/* Far and mid cards are small: no tracking on their small lines, and below 1366px tighter
+   caption padding, so a caption stays at four lines where the card allows it. */
+.record--pinned
+  .record-card--far
+  :is(.record-card__event, .record-card__detail),
+.record--pinned
+  .record-card--mid
+  :is(.record-card__event, .record-card__detail) {
+  letter-spacing: 0;
+}
+@media (max-width: 1365px) {
+  .record--pinned .record-card--far .record-card__cap,
+  .record--pinned .record-card--mid .record-card__cap {
+    padding: 28px 10px 10px;
+  }
+}
+@media (max-width: 1279px) {
+  .record--pinned .record-card--far .record-card__cap {
+    padding-inline: 8px;
+  }
+}
+.record--pinned .record-card__event,
+.record--pinned .record-card__detail {
+  color: var(--white);
+  font-size: clamp(13px, 0.7vw, 16px);
+  line-height: 1.3;
+}
+.record--pinned .record-card__detail--short {
+  white-space: nowrap;
+}
+.record--pinned .record-card__place {
+  font-size: clamp(18px, 1.55vw, 30px);
+}
+.record--pinned .record-card--mid .record-card__place {
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+.record--pinned .record-card--far .record-card__place {
+  font-size: clamp(15px, 1.15vw, 19px);
+}
+
+/* Starting positions, in date order. js/record.js (fitEdges) then moves each card that crosses
+   the headline so its edges fall between words, aiming at its share of the headline (PLACE):
+   1 left end, 5 left of centre, 3 right of centre, 7 right end. Lane cards keep these. */
+.record--pinned .record-card:nth-child(1) {
+  right: 62%;
+}
+.record--pinned .record-card:nth-child(2) {
+  right: var(--record-edge);
+}
+.record--pinned .record-card:nth-child(3) {
+  left: 62%;
+}
+.record--pinned .record-card:nth-child(4) {
+  left: var(--record-edge);
+}
+.record--pinned .record-card:nth-child(5) {
+  left: 50%;
+}
+.record--pinned .record-card:nth-child(6) {
+  left: calc(var(--record-edge) + 40px);
+}
+.record--pinned .record-card:nth-child(7) {
+  left: 40%;
+}
+
+/* The stand-in note sits under the headline, inside the stage (js/record.js moves it there
+   and fades it in once the last card has cleared the headline). */
+.record--pinned .record-note {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: var(--record-note-top, 60%);
+  width: max-content;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 0 auto;
+  text-align: center;
+  opacity: 0;
+}
+.record--pinned.is-live .record-note {
+  will-change: opacity;
+}
+.record--pinned .record-foot {
+  display: none;
+}

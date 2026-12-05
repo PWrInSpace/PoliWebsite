@@ -1,0 +1,294 @@
+/* css/work.css */
+/*
+  Work with us: the conversion section. Two cards (companies, students) and one quiet contact line,
+  on --paper, flowing straight into the footer on the same paper (the footer owns the full contact block).
+  Motion budget (docs/03-design-system.md): the cards reveal once, staggered (base data-reveal);
+  buttons hover / press / focus (base .btn). Nothing else moves.
+  Spacing uses only the scale 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96, stepped by breakpoint (no vw).
+*/
+
+.work {
+  --work-pad: 24px; /* card inner padding */
+  padding-top: var(--section-y);
+  padding-bottom: 64px;
+}
+@media (min-width: 600px) {
+  .work {
+    --work-pad: 32px;
+  }
+}
+@media (min-width: 900px) {
+  .work {
+    padding-bottom: 96px;
+  }
+}
+@media (min-width: 1200px) {
+  .work {
+    --work-pad: 48px;
+  }
+}
+
+/* ---------- Headline ---------- */
+.work-title {
+  max-width: 12em;
+  margin: 0 auto 48px;
+  text-align: center;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .work-title {
+    margin-bottom: 64px;
+  }
+}
+
+/* ---------- Cards ---------- */
+.work-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--work-pad);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  /* Anchors (#partner, #join) land a little below the nav bar, not flush against it. */
+  scroll-margin-top: 16px;
+}
+.work-card > * {
+  min-width: 0;
+}
+
+/* Jumping to #partner or #join shows both cards at rest: the 24px reveal offset would otherwise
+   be counted into the scroll target and then move the card up under the nav bar. */
+html.js .work-cards:has(> :target) > [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.work-card__title {
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+@media (min-width: 1200px) {
+  .work-card__title {
+    margin-bottom: 32px;
+  }
+}
+
+/* Ruled rows: the list carries the opening and closing rules, rows only the rules between them,
+   so the closing rule always sits on the list's edge whatever the row count. */
+.work-rows {
+  display: grid;
+  align-content: start;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.work-row {
+  min-width: 0;
+  padding-block: 16px;
+  /* Measure: at most about 70 characters a line, while the rule still runs the full card width. */
+  padding-inline-end: max(0px, calc(100% - 50ch));
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+  /* When a row is taller than its text (it shares its height with the other card's row),
+     the text sits in the middle, with equal paper above and below. */
+  align-content: center;
+}
+.work-row + .work-row {
+  border-top: 1px solid var(--line);
+}
+.work-row[hidden] {
+  display: none;
+}
+
+/* The departments sentence runs 3 to 6 lines: balanced, so no line stops short mid-sentence.
+   The teams sentence is 1 to 2 lines from 480px up (pretty keeps the first line full) and
+   3 lines on a phone, where it is balanced too. */
+[data-work-depts] {
+  text-wrap: balance;
+}
+@media (max-width: 479px) {
+  [data-work-teams] {
+    text-wrap: balance;
+  }
+}
+/* A multi-word team name stays on one line, except in a phone-wide measure. */
+@media (min-width: 480px) {
+  .work-name {
+    white-space: nowrap;
+  }
+}
+/* Benefits are 1–2 lines each: balanced, so "USA and Portugal" never hangs alone. */
+#partner .work-row {
+  text-wrap: balance;
+}
+
+/* The benefits qualifier belongs to the benefits: directly under the list, on its left edge. */
+.work-benefits-note {
+  margin-top: 12px;
+  line-height: 20px;
+}
+.work-benefits-note[hidden] {
+  display: none;
+}
+
+/* Recruitment state: the first row and the loudest line of the students card. */
+.work-status__text {
+  position: relative;
+  display: block;
+  font-size: var(--fs-body-l);
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* The square reflects real data. It hangs in the card padding, so the text keeps the rows' left edge.
+   Each state's colour is at least 3:1 on the card: mute 4.5:1, ink 14.7:1, deep signal blue 4.6:1. */
+.work-status__mark {
+  position: absolute;
+  left: -16px;
+  top: calc((1.3em - 8px) / 2);
+  width: 8px;
+  height: 8px;
+  background: var(--mute);
+}
+.work-status[data-state="upcoming"] .work-status__mark {
+  background: var(--fg);
+}
+.work-status[data-state="open"] .work-status__mark {
+  background: var(--focus);
+}
+.work-status__note {
+  display: block;
+  margin-top: 8px;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+
+/* ---------- Actions ---------- */
+.work-actions-box {
+  margin-top: 24px;
+  container-type: inline-size;
+}
+@media (min-width: 600px) {
+  .work-actions-box {
+    margin-top: 32px;
+  }
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.work-actions--noted {
+  column-gap: 24px;
+}
+
+/* The deck placeholder (content the club still has to supply): quiet, next to the partner action. */
+.work-notes {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--mute);
+  text-wrap: balance;
+}
+
+/* Narrow card: buttons stack and fill the width, label left and arrow right. */
+@container (max-width: 439px) {
+  .work-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .work-actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* External link: the arrow points up and out. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-ext:hover .btn__arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* ---------- Contact line ---------- */
+.work-contact {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (min-width: 900px) {
+  .work-contact {
+    margin-top: 64px;
+  }
+}
+.work-contact .link {
+  position: relative;
+  color: var(--fg);
+}
+/* 44px+ hit area for the email link, vertical only, so it never covers the words before it. */
+.work-contact .link::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+
+/* ---------- Desktop: two cards side by side ---------- */
+/* Both cards share one row grid (nested subgrids): the title, then one track per list row, then the
+   benefits note, then the actions. Row n of the companies list and row n of the students list are
+   one track, so every rule lines up across the gutter at every width and in every recruitment
+   state, and the shorter text of a pair is centred in the shared height.
+   --work-rows is the longer list's row count (js/work.js keeps it in step with the data). */
+@media (min-width: 900px) {
+  .work-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(var(--work-rows, 3), auto) auto auto;
+    column-gap: var(--gap);
+    row-gap: 0;
+  }
+  .work-card {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .work-card__title {
+    grid-row: 1;
+  }
+  .work-rows {
+    grid-row: 2 / -3;
+    grid-template-rows: subgrid;
+  }
+  .work-benefits-note {
+    grid-row: -3 / -2;
+  }
+  .work-actions-box {
+    grid-row: -2 / -1;
+    align-self: start;
+  }
+}
+
+/* Without subgrid the cards still match in height; the actions sit at the bottom. */
+@supports not (grid-template-rows: subgrid) {
+  @media (min-width: 900px) {
+    .work-card {
+      display: flex;
+      flex-direction: column;
+    }
+    .work-actions-box {
+      margin-top: auto;
+      padding-top: 32px;
+    }
+  }
+}

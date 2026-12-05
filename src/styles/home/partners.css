@@ -1,0 +1,332 @@
+/* css/partners.css */
+/*
+  Partners strip: compact, dark.
+  Logos are prepared derivatives (assets/partners/web/): trimmed, one colour (--white) on
+  transparent alpha, 2x their largest display size. Each logo's --h is its display height in
+  units, computed offline so every logo carries about the same ink area; --partners-px is the
+  size of one unit in px, set per tier and per layout.
+
+  One layout at every width: the header line, the university and public tier (one row from
+  700px, 3 + 2 below), a hairline, then one row of industry logos.
+  - Default (no JS, or prefers-reduced-motion): the industry row is scrolled by hand
+    (overflow-x, scroll snap, a visible scrollbar, a right-edge fade, keyboard focusable).
+  - JS ready and motion allowed: the same row runs as a slow marquee with a pause toggle.
+  Both states have the same height and the same logo sizes.
+*/
+.partners {
+  --partners-inst-px: 0.78px; /* unit size, university and public tier */
+  --partners-ind-px: 0.78px; /* unit size, industry row */
+  --partners-gap: 36px; /* between industry logos */
+  --partners-sep: 24px; /* space above and below the hairline between the tiers */
+  --partners-fade-r: var(--gutter);
+  padding-block: clamp(48px, min(6vw, 8vh), 96px);
+}
+@media (max-width: 359px) {
+  /* Keeps the first university row (333 units) clear at 320 with a 24px+ gap. */
+  .partners {
+    --partners-inst-px: 0.7px;
+  }
+}
+@media (min-width: 600px) {
+  .partners {
+    --partners-inst-px: 0.86px;
+    --partners-ind-px: 0.86px;
+    --partners-gap: 44px;
+  }
+}
+@media (min-width: 1024px) {
+  .partners {
+    --partners-sep: 16px;
+    --partners-fade-r: 48px;
+  }
+}
+@media (min-width: 1280px) {
+  .partners {
+    --partners-gap: 48px;
+  }
+}
+@media (min-width: 1440px) and (min-height: 860px) {
+  /* Scale 1: logo files are exactly 2x this size. */
+  .partners {
+    --partners-inst-px: 1px;
+    --partners-ind-px: 1px;
+    --partners-gap: 56px;
+  }
+}
+/* Short desktop screens: the whole strip stays within 40vh (1366x768, 1280x720). */
+@media (min-width: 1024px) and (max-height: 799px) {
+  .partners {
+    --partners-sep: 12px;
+  }
+}
+@media (min-width: 1024px) and (max-height: 749px) {
+  .partners {
+    --partners-inst-px: 0.72px;
+  }
+}
+
+/* ---------- Header line ---------- */
+.partners-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 32px;
+}
+@media (min-width: 1024px) {
+  .partners-head {
+    margin-bottom: 24px;
+  }
+}
+/* "All partners" is the shared arrow link (.link--arrow in base.css). */
+
+/* ---------- Logos ---------- */
+.partners-inst {
+  --partners-px: var(--partners-inst-px);
+}
+.partners-industry {
+  --partners-px: var(--partners-ind-px);
+}
+.partners-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+.partners-logo {
+  display: block;
+  flex: none;
+  width: auto;
+  max-width: none;
+  height: calc(var(--h) * var(--partners-px));
+  opacity: 0.6;
+  transition: opacity var(--t-hover) ease;
+}
+/* Crop box: shows part of a logo file (overflow hidden; the image is placed by percentages). */
+.partners-crop {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  height: calc(var(--h) * var(--partners-px));
+  width: calc(var(--h) * var(--r) * var(--partners-px));
+}
+.partners-crop .partners-logo {
+  position: absolute;
+}
+/* Text in the slot of a partner without a clean logo file. Same colour and rest opacity as the
+   logos; 21 units of size gives it about the median ink area. */
+.partners-name {
+  display: block;
+  color: var(--fg);
+  opacity: 0.6;
+  font-size: calc(21 * var(--partners-px));
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: opacity var(--t-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .partners-logo:hover,
+  .partners-name:hover {
+    opacity: 1;
+  }
+}
+
+/* ---------- University and public tier ---------- */
+.partners-inst {
+  /* Below 700px: 3 + 2, left aligned, one gap for both rows. The first row is 333 units wide
+     (PWr 221.6 + W10 54 + W12 57.5), so the gap is what is left of the row, up to 48px. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: min(48px, calc((100% - 333.1 * var(--partners-px)) / 2 - 1px));
+  row-gap: 0;
+  padding-bottom: var(--partners-sep);
+  margin-bottom: var(--partners-sep);
+  border-bottom: 1px solid var(--line);
+}
+.partners-inst::after {
+  /* Line break (and the row spacing) between the third and fourth logo */
+  content: "";
+  flex-basis: 100%;
+  height: 20px;
+  order: 1;
+}
+.partners-inst > .partners-item:nth-child(n + 4) {
+  order: 2;
+}
+@media (min-width: 700px) {
+  /* All five fit one row from here (618px at 0.86). */
+  .partners-inst {
+    flex-wrap: nowrap;
+    column-gap: 24px;
+  }
+  .partners-inst::after {
+    content: none;
+  }
+}
+@media (min-width: 1280px) {
+  .partners-inst {
+    column-gap: 28px;
+  }
+}
+@media (min-width: 1440px) and (min-height: 860px) {
+  .partners-inst {
+    column-gap: 32px;
+  }
+}
+
+/* ---------- Industry row: hand-scrolled (default) ---------- */
+.partners-industry {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.partners-marquee {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  /* Room for the 6px scrollbar under the logos; the negative margin hands that band back to the
+     section padding, so the row is as tall as the marquee row. */
+  padding-bottom: 10px;
+  margin-bottom: -16px;
+}
+.partners-marquee::-webkit-scrollbar {
+  height: 6px;
+}
+.partners-marquee::-webkit-scrollbar-track {
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px
+    no-repeat;
+}
+.partners-marquee::-webkit-scrollbar-thumb {
+  background: var(--mute);
+}
+.partners-marquee::-webkit-scrollbar-thumb:hover {
+  background: var(--fg);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .partners-marquee {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mute) transparent;
+  }
+}
+/* Right-edge fade over the logos only (not the scrollbar, not the focus ring). */
+.partners-industry::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--partners-fade-r);
+  background: linear-gradient(90deg, transparent, var(--bg));
+  pointer-events: none;
+}
+.partners-track {
+  display: flex;
+  width: max-content;
+}
+.partners-set,
+.partners-clone {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--partners-gap);
+  /* Lets the last logo scroll clear of the fade. */
+  padding-right: var(--partners-fade-r);
+}
+.partners-set > .partners-item {
+  scroll-snap-align: start;
+}
+.partners-toggle {
+  display: none;
+}
+.partners-clone {
+  display: none;
+}
+
+/* ---------- Marquee (JS ready and motion allowed) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .partners.is-ready .partners-marquee {
+    overflow: hidden;
+    scroll-snap-type: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    /* Starts in the left gutter, so the first logo sits on the gutter line, fully opaque,
+       and logos fade out over the gutter as they leave. */
+    margin-left: calc(-1 * var(--gutter));
+    padding-left: var(--gutter);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--gutter),
+      #000 calc(100% - var(--partners-fade-r)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--gutter),
+      #000 calc(100% - var(--partners-fade-r)),
+      transparent
+    );
+  }
+  html.js .partners.is-ready .partners-industry::after {
+    content: none;
+  }
+  html.js .partners.is-ready .partners-track {
+    animation: partners-marquee var(--partners-dur, 50s) linear
+      var(--partners-delay, 0s) infinite;
+  }
+  html.js .partners.is-ready .partners-clone {
+    display: flex;
+  }
+  html.js .partners.is-ready .partners-set,
+  html.js .partners.is-ready .partners-clone {
+    /* Trailing gap inside each set, so both halves are identical and -50% lands exactly.
+       Never narrower than the left fade (the gutter), so when a loop restarts the logo before
+       the first one is already out of the window. */
+    padding-right: max(var(--partners-gap), var(--gutter));
+  }
+  html.js .partners.is-ready .partners-industry.is-paused .partners-track,
+  html.js .partners.is-ready .partners-industry.is-offscreen .partners-track,
+  html.js .partners.is-ready .partners-industry.is-hover .partners-track {
+    animation-play-state: paused;
+  }
+  /* Pause / play is the shared icon button (.btn-icon in base.css); it shows only with the marquee. */
+  html.js .partners.is-ready .partners-toggle:not([hidden]) {
+    display: inline-grid;
+  }
+}
+
+.partners-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+.partners-toggle .partners-icon-play {
+  display: none;
+}
+.partners-toggle[aria-pressed="true"] .partners-icon-play {
+  display: block;
+}
+.partners-toggle[aria-pressed="true"] .partners-icon-pause {
+  display: none;
+}
+
+@keyframes partners-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

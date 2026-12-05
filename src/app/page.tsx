@@ -1,21 +1,29 @@
-import { Footer } from "@/components/landing/footer";
-import { Hero } from "@/components/landing/hero";
-import { Mission } from "@/components/landing/mission";
-import { Partners } from "@/components/landing/partners";
-import { Projects } from "@/components/landing/projects";
-import { Team } from "@/components/landing/team";
+import { About } from "@/components/home/about";
+import { Hero } from "@/components/home/hero";
+import { Lineup } from "@/components/home/lineup";
+import { Partners } from "@/components/home/partners";
+import { Projects } from "@/components/home/projects";
+import { Record } from "@/components/home/record";
+import { RevealOnScroll } from "@/components/home/reveal";
+import { SiteFooter } from "@/components/home/site-footer";
+import { SiteNav } from "@/components/home/site-nav";
+import { Work } from "@/components/home/work";
 
 export default function Home() {
   return (
     <>
-      <main>
+      <SiteNav />
+      <main id="main">
         <Hero />
-        <Mission />
+        <About />
         <Projects />
-        <Team />
+        <Lineup />
+        <Record />
         <Partners />
+        <Work />
       </main>
-      <Footer />
+      <SiteFooter />
+      <RevealOnScroll />
     </>
   );
 }
