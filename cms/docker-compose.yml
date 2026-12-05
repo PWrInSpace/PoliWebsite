@@ -1,0 +1,60 @@
+# Local Directus for development. Not used in production.
+# Start: pnpm cms:up  ->  http://localhost:8055
+# Defaults work out of the box; override them in cms/.env (see .env.example).
+name: poliwebsite-cms
+
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${DB_USER:-directus}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-directus}
+      POSTGRES_DB: ${DB_DATABASE:-directus}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  directus:
+    image: directus/directus:12.7.0
+    ports:
+      - "${DIRECTUS_PORT:-8055}:8055"
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - uploads:/directus/uploads
+    environment:
+      PUBLIC_URL: http://localhost:${DIRECTUS_PORT:-8055}
+      SECRET: ${SECRET:-local-dev-secret-not-for-production-use}
+
+      DB_CLIENT: pg
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-directus}
+      DB_USER: ${DB_USER:-directus}
+      DB_PASSWORD: ${DB_PASSWORD:-directus}
+
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-local-admin-token}
+
+      # The Visual Editor embeds the Next.js site in an iframe.
+      CONTENT_SECURITY_POLICY_DIRECTIVES__FRAME_SRC: ${FRONTEND_URL:-http://localhost:3000}
+
+      TELEMETRY: "false"
+    healthcheck:
+      # /server/health requires auth; 127.0.0.1 because localhost resolves to IPv6 in the image.
+      test:
+        ["CMD-SHELL", "wget -qO- http://127.0.0.1:8055/server/ping || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+volumes:
+  db-data:
+  uploads:

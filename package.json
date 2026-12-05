@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "next build",
+    "cms:down": "docker compose -f cms/docker-compose.yml down",
+    "cms:logs": "docker compose -f cms/docker-compose.yml logs -f directus",
+    "cms:up": "docker compose -f cms/docker-compose.yml up -d --wait && node cms/scripts/banner.ts",
     "dev": "next dev",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
