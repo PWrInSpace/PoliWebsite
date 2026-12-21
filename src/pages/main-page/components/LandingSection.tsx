@@ -8,7 +8,7 @@ import backgroundPlaceholder from "../../../assets/images/backgrounds/background
 import { Countdown } from "../../../components/timer/Countdown";
 
 export const RecrutationData = {
-  isRecrutationSeasson: true,
+  isRecrutationSeasson: false,
   recrutationStart: new Date(Date.UTC(2026, 9, 1, 0, 0, 0)),
   recrutationEnd: new Date(Date.UTC(2026, 10, 8, 22, 59, 0)),
   formLink: "https://forms.gle/buQbMmCXqQzTiVTu7",
