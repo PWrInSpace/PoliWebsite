@@ -1,4 +1,6 @@
 import pwr from "../../assets/images/sponsors/pwr.png";
+import w10 from "../../assets/images/sponsors/w10.png";
+import ministerstwoNauki from "../../assets/images/sponsors/ministerstwo-nauki.png";
 import manus from "../../assets/images/sponsors/manus.png";
 import endressHauser from "../../assets/images/sponsors/endress-hauser.svg";
 import symkom from "../../assets/images/sponsors/symkom.png";
@@ -48,6 +50,18 @@ export const PartnerTiers: PartnerTier[] = [
         alt: "Politechnika Wrocławska",
         webpage: "https://pwr.edu.pl/",
         aspectRatio: 1045 / 223,
+      },
+      {
+        src: w10,
+        alt: "Wydział Mechaniczny Politechniki Wrocławskiej",
+        webpage: "https://wm.pwr.edu.pl/",
+        aspectRatio: 1,
+      },
+      {
+        src: ministerstwoNauki,
+        alt: "Ministerstwo Nauki i Szkolnictwa Wyższego",
+        webpage: "https://www.gov.pl/web/nauka",
+        aspectRatio: 1250 / 293,
       },
       {
         src: manus,
