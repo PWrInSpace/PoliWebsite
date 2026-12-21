@@ -7,7 +7,7 @@
     "departments": "Departments",
     "team": "Team",
     "joinUs": "Join us",
-    "sponsors": "Sponsors",
+    "sponsors": "Partners",
     "news": "News",
     "contact": "Contact",
     "language": "PL"
@@ -25,7 +25,7 @@
       "description": "Students Association of the Faculty of Mechanical Engineering at the Wroclaw University of Science and Technology",
       "buttons": {
         "projects": "CONTACT US",
-        "sponsors": "OUR SPONSORS"
+        "sponsors": "OUR PARTNERS"
       },
       "numbers": {
         "members": "MEMBERS",
@@ -87,6 +87,10 @@
           "name": "TOGETHER",
           "description": "R7 Together is the first bi-liquid rocket developed by PWr in Space. It is powered by the \"Nova\" engine, using ethanol as fuel, nitrous oxide as oxidizer, and nitrogen as pressurizing gas. The project also introduced innovative solutions, including an attitude control system, a compact non-pyrotechnic recovery system, and a mechanism for releasing the rocket from the launch rail at the right moment.\nThe rocket’s design was created together with children supported by the Akademia Przyszłości Foundation. It made its debut at the European Rocketry Challenge 2025, winning 3rd place in the Payload category."
         },
+        "R8": {
+          "name": "ALCYONE",
+          "description": "R8 Alcyone is the second bi-liquid rocket developed by PWr in Space, building on the design of R7 Together. It is powered by an improved \"NOVA\" engine, using ethanol as fuel, nitrous oxide as oxidizer, and nitrogen as pressurizing gas. The fully composite structure combines upgraded valve control and radio communication electronics with advanced solutions, including an autonomous roll stabilization system (ACS) based on forward control fins, a non-pyrotechnic two-stage recovery system, and an in-house flight computer with a Pitot tube module. It also carries a scientific experiment in the 3U CubeSat standard, studying the performance of pulsating heat pipes (PHP) and vibration levels in flight conditions.\nThe rocket's name refers to the mythological Alcyone, the origin of the phrase \"halcyon days\" – a time of peace and prosperity – and its livery was created together with a master's student of the Academy of Fine Arts in Wrocław. It made its debut at the European Rocketry Challenge 2026, winning 2nd place in the Payload category."
+        },
         "specs": {
           "length": "LENGTH",
           "thrust": "THRUST",
@@ -96,7 +100,7 @@
       }
     },
     "ourSponsors": {
-      "header": "OUR SPONSORS"
+      "header": "OUR PARTNERS"
     }
   },
   "contactPage": {
@@ -117,10 +121,17 @@
   },
   "sponsorsPage": {
     "meta": {
-      "title": "Sponsors - PWr in Space",
+      "title": "Partners - PWr in Space",
       "description": "PWr in Space is a science association that has been active at Wroclaw University of Science and Technology since 2017.\nWe form a team of 115 people who share a common love of rockets, space technology and expanding their knowledge of space. Our main project is the PoliWRocket project - building experimental sounding rockets. Contact us through our email or social media!"
     },
-    "header": "SPONSORS"
+    "header": "PARTNERS"
+  },
+  "partnerTiers": {
+    "main": "Main Partners",
+    "diamond": "Diamond Partners",
+    "platinum": "Platinum Partners",
+    "gold": "Gold Partners",
+    "silver": "Silver Partners"
   },
   "TeamPage": {
     "meta": {
