@@ -16,6 +16,8 @@ import ZaproszenieDlaSponsorow from "../../assets/images/Newsletter-images/ZAPRO
 import Zaproszenie_Normalne from "../../assets/images/Newsletter-images/ZAPROSZENIE_NORMALNE.png";
 import Zaproszenie_KO from "../../assets/images/Newsletter-images/ZAPROSZENIE_DLA_KO.png";
 import ZAPROSZENIE_28 from "../../assets/images/Newsletter-images/ZAPROSZENIE_28.08.png";
+import euroc2026 from "../../assets/images/Newsletter-images/IMG_9192.jpg";
+import connectTheSpace from "../../assets/images/Newsletter-images/_MG_6743.jpg";
 
 
 export interface NewsletterAsset {
@@ -134,5 +136,17 @@ export const newsletterAssets: NewsletterAsset[] = [
     fileName: "ZAPROSZENIE_28.08.png",
     src: ZAPROSZENIE_28,
     alt: "ZAPROSZENIE_28.08.png",
+  },
+  {
+    id: "euroc-2026",
+    fileName: "euroc2026.jpg",
+    src: euroc2026,
+    alt: "EuroC 2026",
+  },
+  {
+    id: "connect-the-space",
+    fileName: "connectTheSpace.jpg",
+    src: connectTheSpace,
+    alt: "Connect the Space",
   }
 ];
