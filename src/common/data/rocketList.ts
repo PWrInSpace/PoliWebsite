@@ -7,6 +7,7 @@ import r4v2 from "../../assets/images/rockets/r4v2.png";
 import r5 from "../../assets/images/rockets/r5.png";
 import r6 from "../../assets/images/rockets/r6.png";
 import r7 from "../../assets/images/rockets/r7.png"
+import r8 from "../../assets/images/rockets/r8.webp";
 
 interface rocket {
   name: string;
@@ -97,5 +98,13 @@ export const Rockets: rocket[] = [
     weight: "57.16 KG",
     velocity: "258 M/S",
     image: r7,
-  }
+  },
+  {
+    name: "R8",
+    length: "4630 MM",
+    thrust: "3600 N",
+    weight: "51.01 KG",
+    velocity: "248 M/S",
+    image: r8,
+  },
 ];

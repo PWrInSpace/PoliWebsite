@@ -7,7 +7,7 @@
     "departments": "Działy",
     "team": "Zespół",
     "joinUs": "Dołącz do nas",
-    "sponsors": "Sponsorzy",
+    "sponsors": "Partnerzy",
     "news": "Aktualności",
     "contact": "Kontakt",
     "language": "EN"
@@ -25,7 +25,7 @@
       "description": "Koło Naukowe Wydziału Mechanicznego Politechniki Wrocławskiej",
       "buttons": {
         "projects": "KONTAKT Z NAMI",
-        "sponsors": "NASI SPONSORZY"
+        "sponsors": "NASI PARTNERZY"
       },
       "numbers": {
         "members": "CZŁONKÓW",
@@ -86,6 +86,10 @@
           "name": "TOGETHER",
           "description": "R7 Together to pierwsza rakieta na paliwo ciekłe opracowana przez nasze Koło. Napędza ją silnik \"Nova\", wykorzystujący etanol jako paliwo, podtlenek azotu jako utleniacz oraz azot jako gaz doprężający. Projekt wprowadził również innowacyjne rozwiązania, m.in. system aktywnego sterowania trajektorią, kompaktowy system odzysku bez pirotechniki oraz mechanizm zwalniający rakietę z wyrzutni w odpowiednim momencie.\nOkleina rakiety zaprojektowana została wraz z dziećmi, którymi opiekuje się fundacja Akademia Przyszłości. Rakieta zadebiutowała na zawodach European Rocketry Challenge 2025, zdobywając III miejsce w kategorii Payload."
         },
+        "R8": {
+          "name": "ALCYONE",
+          "description": "R8 Alcyone to druga rakieta na paliwo ciekłe opracowana przez nasze Koło, stanowiąca rozwinięcie konstrukcji R7 Together. Napędza ją udoskonalony silnik „NOVA”, wykorzystujący etanol jako paliwo, podtlenek azotu jako utleniacz oraz azot jako gaz doprężający. W pełni kompozytowa konstrukcja łączy ulepszoną elektronikę sterowania zaworami i łączności radiowej z zaawansowanymi rozwiązaniami, m.in. autonomicznym systemem stabilizacji obrotu (ACS) opartym na przednich sterach, bezpirotechnicznym dwustopniowym systemem odzysku oraz autorskim komputerem pokładowym z modułem rurki Pitota. Na pokładzie znajduje się również eksperyment naukowy w standardzie 3U CubeSat, badający działanie pulsacyjnych rurek ciepła (PHP) oraz poziom drgań w warunkach lotu.\nNazwa rakiety nawiązuje do mitologicznej Alkione, od której wywodzi się określenie „halcyon days” – czasu spokoju i pomyślności, a jej malowanie powstało we współpracy z magistrantem Akademii Sztuk Pięknych we Wrocławiu. Rakieta zadebiutowała na zawodach European Rocketry Challenge 2026, zdobywając II miejsce w kategorii Payload."
+        },
         "specs": {
           "length": "DŁUGOŚĆ RAKIETY",
           "thrust": "CIĄG RAKIETY",
@@ -95,7 +99,7 @@
       }
     },
     "ourSponsors": {
-      "header": "NASI SPONSORZY"
+      "header": "NASI PARTNERZY"
     }
   },
   "contactPage": {
@@ -116,10 +120,17 @@
   },
   "sponsorsPage": {
     "meta": {
-      "title": "Sponsorzy - PWr in Space",
+      "title": "Partnerzy - PWr in Space",
       "description": "PWr in Space to koło naukowe działające przy Politechnice Wrocławskiej. \nTworzymy zespół 115 osób, które łączy wspólne zamiłowanie do rakiet, technologii kosmicznych i poszerzaniu wiedzy o kosmosie. Naszym głównym przedsięwzięciem jest projekt PoliWRocket - zakładający budowę eksperymentalnych rakiet sondujących. Skontaktuj się z nami przez naszego maila lub social media!"
     },
-    "header": "SPONSORZY"
+    "header": "PARTNERZY"
+  },
+  "partnerTiers": {
+    "main": "Partnerzy główni",
+    "diamond": "Partnerzy diamentowi",
+    "platinum": "Partnerzy platynowi",
+    "gold": "Partnerzy złoci",
+    "silver": "Partnerzy srebrni"
   },
   "TeamPage": {
     "meta": {
