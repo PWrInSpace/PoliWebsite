@@ -52,11 +52,11 @@ If you are a Windows user, follow this [tutorial](https://www.youtube.com/watch?
 
 ### Building a new feature
 
-1. Checkout and update main branch
+1. Checkout and update dev branch
 
 ```bash
-   git checkout main
-   git pull origin main
+   git checkout dev
+   git pull origin dev
    git fetch
 ```
 
@@ -85,7 +85,9 @@ If you are a Windows user, follow this [tutorial](https://www.youtube.com/watch?
 
 ### ⚠️ Important ⚠️
 
-- Do not push directly to main branch!
+- Open pull requests to `dev`. Do not push directly to `dev` or `main`!
+- `main` is the old website that is live today. Do not branch from it.
+- Rules for tickets, designs and checks are in [AGENTS.md](AGENTS.md).
 - Please remember to commit before checking out to a different branch
 - Clean up after a successful merge
 
