@@ -5,6 +5,12 @@ Rules for every ticket in this repo, for people and coding agents. A ticket adds
 - Pages epic: [#148](https://github.com/PWrInSpace/PoliWebsite/issues/148)
 - CMS epic: [#162](https://github.com/PWrInSpace/PoliWebsite/issues/162)
 
+When sources disagree, use this order:
+
+1. The club's feedback document (December 2026). Its requests are already written into the tickets.
+2. The live site (`main`), for facts such as numbers, names and partners.
+3. The Bold design, then Formal.
+
 Open questions for the club (Q1, Q2 and so on) are listed in the epics. If a question isn't answered yet, use the "until answered" value given there.
 
 ## Branches
