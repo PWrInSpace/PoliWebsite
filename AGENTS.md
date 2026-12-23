@@ -107,6 +107,7 @@ Keep these addresses, because other pages link to them. Each one has a `/pl` and
 - The page looks the same before and after.
 - Fields marked 🌐 are two fields, `<name>_pl` and `<name>_en`. If English is empty, show Polish.
 - If Directus is down, visitors still see the last published content.
+- After a change in Directus, the first visit may still show the old page while the new one is prepared. When you check a change, load the page twice.
 - These stay in code: layout, menu items, button labels, the 3D model and its part descriptions, form fields and error messages.
 - Tokens stay on the server. Never use the `NEXT_PUBLIC_` prefix for them.
 
