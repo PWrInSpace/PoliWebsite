@@ -13,6 +13,12 @@ When sources disagree, use this order:
 
 Open questions for the club (Q1, Q2 and so on) are listed in the epics. Use the "Answer for now" given there; the club confirms it later.
 
+## Before you start
+
+- Check that every ticket under "Depends on" is merged to `dev`. If one isn't, stop and say so.
+- CMS tickets need Docker running. If it isn't available, stop and say so. Don't skip those checks.
+- If something in the ticket is impossible or contradicts the code, write it in the PR instead of guessing.
+
 ## Branches
 
 - `dev` is the new Next.js website. **Branch from `dev` and open the PR to `dev`.**
@@ -73,7 +79,9 @@ Bold is one HTML file. Each page is a `<div class="view" data-view="...">`, and 
 - Content lives in typed files in `src/data/`, not in components. Shared data (site, projects, achievements, partners, people) already has a file there; don't create a second copy.
 - Short interface texts, such as button labels, live in `src/messages/pl/<page>.json` and `src/messages/en/<page>.json`.
 - Every text exists in Polish and English. If a translation is missing, use the Polish text and list it in the PR, unless the ticket says to hide it.
-- Don't invent content. If a required text or photo is missing, use a visible placeholder and list it in the PR. Hide optional fields that are empty.
+- Don't invent facts: no made-up numbers, dates, results, names or quotes. If the ticket asks for a draft text, use only what the designs and the official site say, and list it in the PR.
+- Never generate photos of people, rockets or places. If a photo is missing, use the replacement named in the ticket, or leave it out.
+- Hide optional fields that are empty.
 - Numbers: use the live site (`main`) when it disagrees with a design.
 - The word "Sponsorzy" / "Sponsors" isn't used. Write "Partnerzy" / "Partners".
 - On every subpage at 1440 × 900, content below the title is visible without scrolling.
@@ -104,8 +112,18 @@ Keep these addresses, because other pages link to them. Each one has a `/pl` and
 
 ## Pull requests
 
-- Change only the files the ticket owns. If you must touch another file, say why in the PR.
+- Change only the files the ticket owns. If you must touch another file, say why in the PR. Every ticket may change `package.json` and `pnpm-lock.yaml` to add a package it needs.
+- Before you open the PR, rebase on the newest `dev` and run the checks again.
 - Start the description with `Closes #<issue number>`. GitHub closes issues automatically only from the default branch, so close the issue by hand after the merge.
 - If the ticket changes a page, add screenshots at 375 px and 1440 px wide, in Polish and in English. If you can't upload images, push them to a branch named `screenshots/<issue number>`, link them from the PR, and never merge that branch.
+- To take a screenshot, run the built site (`pnpm run build`, then `pnpm start`) and use Playwright. It doesn't need to be added to the project:
+
+  ```bash
+  pnpm dlx playwright@1.66.1 install chromium
+  pnpm dlx playwright@1.66.1 screenshot --viewport-size=375,812 --full-page http://localhost:3000/pl/team team-pl-375.png
+  ```
+
+  For things that need a click, such as an open card, write a short Playwright script and don't commit it.
+
 - List missing translations, missing files and placeholders.
 - Tick the "Agent checks" in the ticket. Leave "Human approval" for people.
