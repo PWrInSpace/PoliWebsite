@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "description": "PWr in Space to koło naukowe Politechniki Wrocławskiej. Projektujemy, budujemy i wystrzeliwujemy rakiety."
+  },
+  "nav": {
+    "label": "Menu główne",
+    "home": "PWr in Space, strona główna",
+    "skip": "Przejdź do treści",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "social": "Media społecznościowe",
+    "about": "O nas",
+    "news": "Aktualności",
+    "team": "Zespół",
+    "projects": "Projekty",
+    "join": "Dołącz do nas",
+    "partners": "Partnerzy",
+    "contact": "Kontakt"
+  },
+  "language": {
+    "switchTo": {
+      "pl": "Zmień język na polski",
+      "en": "Zmień język na angielski"
+    }
+  },
+  "placeholder": "Treść tej strony jest w przygotowaniu.",
+  "notFound": {
+    "label": "Błąd 404",
+    "title": "Nie ma takiej strony",
+    "text": "Adres jest nieprawidłowy albo strona została przeniesiona.",
+    "home": "Strona główna"
+  }
+}
