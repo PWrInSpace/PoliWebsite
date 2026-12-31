@@ -258,8 +258,6 @@ function specValues(r: Rocket): (string | null)[] {
    link on the left, figures and text on the right. Desktop: a column beside the lineup whose name
    fills the band between the 5 m and 4 m lines and whose figure rows are one metre tall, so its
    rules continue the 4, 3 and 2 m gridlines. */
-const TABLET = "min-[768px]:max-[1279.98px]";
-
 function Card({ r, live }: { r: Rocket; live: boolean }) {
   const v = specValues(r);
   const cta = (
@@ -335,11 +333,11 @@ function Card({ r, live }: { r: Rocket; live: boolean }) {
             [placeholder image: the R4 cutout, scaled to {r.id}’s length]
           </p>
         ) : null}
-        {r.image ? null : (
+        {r.image === null ? (
           <p className="text-small text-mute mt-2 leading-[1.4] tracking-normal text-pretty">
             [image to come]
           </p>
-        )}
+        ) : null}
       </div>
       {/* The link sits at the bottom of the live card, so it never moves between rockets. Sizer
           cards get a span of the same shape. */}
@@ -540,13 +538,13 @@ export function Lineup() {
                               data-lineup-label
                             >
                               <span className="block">{r.id}</span>
-                              {r.year ? (
-                                <span className="text-mute group-aria-[current=true]/rocket:text-fg block min-h-[17px] whitespace-nowrap">
-                                  {r.year}
-                                </span>
-                              ) : (
+                              {r.year === null ? (
                                 <span className="text-mute block min-h-[17px] font-medium whitespace-nowrap">
                                   [year]
+                                </span>
+                              ) : (
+                                <span className="text-mute group-aria-[current=true]/rocket:text-fg block min-h-[17px] whitespace-nowrap">
+                                  {r.year}
                                 </span>
                               )}
                             </span>
