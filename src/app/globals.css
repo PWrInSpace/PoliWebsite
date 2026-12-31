@@ -3,7 +3,7 @@
 
 /*
   PWr in Space landing page.
-  Design tokens live in :root below (spec: docs/03-design-system.md) and are exposed to Tailwind
+  Design tokens live in :root below (values from the Bold design) and are exposed to Tailwind
   through @theme, so utilities such as bg-void, text-paper, text-h2, px-gutter or max-w-page use
   the same values as the section styles. The section styles themselves (src/styles/home/*) are the
   hand-tuned CSS of the design, kept verbatim in the components layer, in the original cascade
@@ -31,48 +31,6 @@
 
 /* No JavaScript: the design's fallbacks (the inline script in layout.tsx adds html.js). */
 @custom-variant no-js (&:where(html:not(.js) *));
-
-/* Nav state, set on the header ([data-nav]) by site-nav.tsx:
-   nav-solid    scrolled past 80px (dims the resting links);
-   nav-backed   solid or menu open (the bar shows its dark backdrop);
-   nav-clear    neither (the bar is a scrim over the film);
-   nav-hidden   slid away while scrolling down;   nav-open  the full-screen menu is open;
-   nav-snap     two frames with no fades after a jump;  nav-init  until the first scroll frame. */
-@custom-variant nav-solid (&:where([data-nav].is-solid *));
-@custom-variant nav-backed (&:where([data-nav].is-solid *, [data-nav].is-open *));
-@custom-variant nav-clear (&:where([data-nav]:not(.is-solid):not(.is-open) *));
-@custom-variant nav-hidden (&:where([data-nav].is-hidden *));
-@custom-variant nav-open (&:where([data-nav].is-open *));
-@custom-variant nav-snap (&:where([data-nav].nav-snap *));
-@custom-variant nav-init (&:where(html.js [data-nav].nav-init *));
-
-/* Full-screen menu layouts (below 900px), from loosest to tightest:
-   menu-short   short phones (320x568): smaller links, tighter spacing;
-   menu-wide    from 600px and phones held sideways: two columns;
-   menu-landscape  short and wide: both columns start at the top;
-   menu-landscape-small  small phones sideways: the right column gets the larger share. */
-@custom-variant menu-short {
-  @media (max-height: 640px) and (max-width: 599.98px) {
-    @slot;
-  }
-}
-@custom-variant menu-wide {
-  @media (min-width: 600px),
-    (orientation: landscape) and (min-width: 520px) and (max-height: 560px) {
-    @slot;
-  }
-}
-@custom-variant menu-landscape {
-  @media (min-width: 600px) and (max-height: 560px),
-    (orientation: landscape) and (min-width: 520px) and (max-height: 560px) {
-    @slot;
-  }
-}
-@custom-variant menu-landscape-small {
-  @media (orientation: landscape) and (min-width: 520px) and (max-width: 599.98px) and (max-height: 560px) {
-    @slot;
-  }
-}
 
 /* Hero viewport shapes (the film is cropped and the copy set per shape), from loosest to tightest:
    hero-tall    tall phones (19.5:9 and the like);    hero-wide  wider than the footage (2:1+);
@@ -201,6 +159,38 @@
   padding-inline: var(--gutter);
 }
 
+/* Page title: Archivo, condensed, in capitals. At most 72px (Bold goes up to 200px). The line height
+   leaves room for the marks above and below Polish capitals. */
+@utility heading-1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 72px);
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Section heading, one step below the page title. */
+@utility heading-2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-stretch: 62%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* Small label above a heading. Brighter than in Bold, so it doesn't blend into the background. */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
 /* Hero shades: soft areas of --void behind the copy, each as strong as the film needs at that moment
    (their opacity comes from --hero-o-*, set per frame by hero.tsx from a table measured on the film).
    The copy shades hang off the headline box and are 100vh/100vw larger on every side, so the
@@ -402,70 +392,6 @@
   }
 }
 
-/* Nav scrim over the film (transparent bar): 60% void down to two thirds of the bar, past the bottom
-   of every label (white 15px text needs 57%+ over the film's near-white highlights for 4.5:1), then
-   a smoothstep tail to nothing. 2.5 bar heights tall, capped at 30% of the viewport; the stops are
-   fractions of the tail, so the curve keeps its shape under the cap. */
-@utility nav-scrim {
-  --nav-scrim-h: min(var(--nav-h) * 2.5, 30vh);
-  --nav-scrim-a: calc(var(--nav-safe-t) + var(--nav-h) * 0.66);
-  --nav-scrim-t: calc(var(--nav-scrim-h) - var(--nav-h) * 0.66);
-  height: calc(var(--nav-safe-t) + var(--nav-scrim-h));
-  background-image: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--void) 60%, transparent) var(--nav-scrim-a),
-    color-mix(in srgb, var(--void) 57.4%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.125),
-    color-mix(in srgb, var(--void) 50.6%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.25),
-    color-mix(in srgb, var(--void) 41%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.375),
-    color-mix(in srgb, var(--void) 30%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.5),
-    color-mix(in srgb, var(--void) 19%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.625),
-    color-mix(in srgb, var(--void) 9.4%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.75),
-    color-mix(in srgb, var(--void) 2.6%, transparent)
-      calc(var(--nav-scrim-a) + var(--nav-scrim-t) * 0.875),
-    transparent
-  );
-}
-
-/* Before the nav script's first frame (nav-init), a page restored mid-way down picks the bar's state
-   from the scroll position itself, with the same 80px threshold, so no frame shows the hero's scrim
-   over a section. */
-@utility nav-init-solid {
-  @supports (animation-timeline: scroll()) {
-    animation: nav-init-solid steps(1, end) both;
-    animation-timeline: scroll(root);
-    animation-range: 0 81px;
-  }
-}
-@utility nav-init-clear {
-  @supports (animation-timeline: scroll()) {
-    animation: nav-init-clear steps(1, end) both;
-    animation-timeline: scroll(root);
-    animation-range: 0 81px;
-  }
-}
-@keyframes nav-init-solid {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes nav-init-clear {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
 /* Footer scene: paper fading into the haze at the page bottom. */
 @utility bg-footer-haze {
   background-image: linear-gradient(
@@ -496,6 +422,10 @@
   --color-mute-on-light: var(--mute-on-light);
   --color-line-dark: var(--line-dark);
   --color-line-light: var(--line-light);
+  --color-line-strong: var(--line-strong);
+  --color-soft: var(--soft);
+  --color-glow: var(--glow);
+  --color-fire: var(--fire);
 
   /* Section theme (follows the nearest data-theme) */
   --color-bg: var(--bg);
@@ -518,15 +448,17 @@
   --color-accent-foreground: var(--accent-ink);
   --color-destructive: #e5484d;
   --color-border: var(--line-dark);
-  --color-input: var(--line-dark);
+  --color-input: var(--line-strong);
   --color-ring: var(--accent);
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
 
   /* Type */
   --font-sans: var(--font);
+  --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --text-display: var(--fs-display);
   --text-display--line-height: 0.96;
   --text-display--letter-spacing: -0.04em;
@@ -564,29 +496,32 @@
 
 @layer base {
   /*
-    PWr in Space: design tokens. Spec: docs/03-design-system.md (the doc wins if they differ).
-    Palette A (signal blue) is the default. Add data-palette="ignition" on <html> for palette B.
-    Font: Geist, one family, weight axis only (no width axis); loaded by next/font in layout.tsx.
+    PWr in Space: design tokens, from the Bold design. The names are older than Bold: --void is its
+    background, --white its cream text. Fonts are loaded by next/font in [locale]/layout.tsx.
   */
   :root {
-    /* Neutrals */
-    --void: #07080a;
-    --hull: #111317;
-    --hull-2: #1a1d22;
-    --line-dark: rgba(255, 255, 255, 0.12);
-    --paper: #eceae4;
-    --paper-2: #e2dfd7;
-    --line-light: rgba(11, 12, 14, 0.14);
-    --ink: #0b0c0e;
-    --white: #f5f5f2;
-    --mute-on-dark: #8b9099;
-    --mute-on-light: #5f636a;
-
-    /* Accent: palette A, signal blue (original brand blue) */
-    --accent: #018edf;
-    --accent-ink: #0b0c0e;
+    /* Neutrals: space black and the cream of the rocket's livery */
+    --void: #04070c;
+    --hull: #070c14;
+    --hull-2: #0d1522;
+    --line-dark: rgba(227, 230, 214, 0.14);
+    --paper: #e3e6d6;
+    --paper-2: #d7dacb;
+    --line-light: rgba(5, 8, 13, 0.14);
+    --ink: #05080d;
+    --white: #e3e6d6;
+    --soft: #c5cabd;
+    --mute-on-dark: #9aa3a8;
+    --mute-on-light: #4d5560;
+    /* Borders of controls. Bold's 14% line is too faint for them; this is at least 3:1 on every
+       dark background, including --glow. */
+    --line-strong: rgba(227, 230, 214, 0.5);
+    /* Accents: Alcyone blue; orange only for fire */
+    --accent: #3d9be0;
+    --accent-ink: #05080d;
+    --glow: #0b2140;
+    --fire: #ff6a2a;
     --haze: #cfe2ee;
-
     /* Type */
     --font:
       var(--font-geist), "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
@@ -611,12 +546,6 @@
     --t-ui: 300ms;
     --t-reveal: 700ms;
     --t-media: 1200ms;
-  }
-
-  :root[data-palette="ignition"] {
-    --accent: #ff5b1f;
-    --accent-ink: #0b0c0e;
-    --haze: #d6e4ec;
   }
 
   @media (prefers-reduced-motion: reduce) {
