@@ -6,13 +6,13 @@ import { Projects } from "@/components/home/projects";
 import { Record } from "@/components/home/record";
 import { RevealOnScroll } from "@/components/home/reveal";
 import { SiteFooter } from "@/components/home/site-footer";
-import { SiteNav } from "@/components/home/site-nav";
 import { Work } from "@/components/home/work";
+import { OldLinkRedirect } from "@/components/layout/old-link-redirect";
 
-export default function Home() {
+export default function HomePage() {
   return (
     <>
-      <SiteNav />
+      <OldLinkRedirect />
       <main id="main">
         <Hero />
         <About />
