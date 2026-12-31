@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "description": "PWr in Space is a student research club at Wrocław University of Science and Technology. We design, build and fly rockets."
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "PWr in Space, home page",
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "social": "Social media",
+    "about": "About us",
+    "news": "News",
+    "team": "Team",
+    "projects": "Projects",
+    "join": "Join us",
+    "partners": "Partners",
+    "contact": "Contact"
+  },
+  "language": {
+    "switchTo": {
+      "pl": "Switch to Polish",
+      "en": "Switch to English"
+    }
+  },
+  "placeholder": "The content of this page is being prepared.",
+  "notFound": {
+    "label": "Error 404",
+    "title": "Page not found",
+    "text": "The address is wrong or the page has moved.",
+    "home": "Home page"
+  }
+}
