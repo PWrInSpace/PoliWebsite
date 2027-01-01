@@ -8,7 +8,6 @@ import type newsletter from "../messages/pl/newsletter.json";
 import type partners from "../messages/pl/partners.json";
 import type projects from "../messages/pl/projects.json";
 import type team from "../messages/pl/team.json";
-
 import type { routing } from "./routing";
 
 // Checks translation keys and languages at compile time. Polish is the reference language.
